@@ -311,6 +311,7 @@ func diagnose(_ m: Mem, _ s: Sensors, _ apps: [AppMem], _ d: Disk) -> (bad: Bool
     @Published var s = Sensors()
     @Published var apps: [AppMem] = []
     @Published var busy = false
+    @Published var cleaning = false         // the user pressed Clean up; scans alone only set busy
     @Published var message = ""
     @Published var helperInstalled = Helper.installed
     @Published var fanMode = Helper.mode
@@ -378,6 +379,7 @@ func diagnose(_ m: Mem, _ s: Sensors, _ apps: [AppMem], _ d: Disk) -> (bad: Bool
     var stopsDaemons: Bool { manual["daemons"] ?? true }
     func cleanSelected() async {
         if busy { return }
+        cleaning = true; defer { cleaning = false }
         await scan(); busy = true
         let list = selected, before = disk().free
         let failed = await Task.detached { list.reduce(0) { $0 + clean($1) } }.value
@@ -464,6 +466,22 @@ struct Gauge: View {
             Text(detail).font(.caption).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8)
         }
         .padding(10).background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 10))
+    }
+}
+
+/// The running laptop: bounces while cleaning, stands still next to the result.
+struct Runner: View {
+    let moving: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private static let image = Bundle.main.image(forResource: "runner")
+    var body: some View {
+        if let i = Self.image {
+            let picture = Image(nsImage: i).resizable().frame(width: 56, height: 56).accessibilityHidden(true)
+            if moving && !reduceMotion {
+                picture.phaseAnimator([false, true]) { v, up in v.rotationEffect(.degrees(up ? 4 : -4)).offset(y: up ? -3 : 1) }
+                    animation: { _ in .easeInOut(duration: 0.2) }
+            } else { picture }
+        }
     }
 }
 
@@ -587,7 +605,12 @@ struct ContentView: View {
                 }
                 .buttonStyle(.borderedProminent).controlSize(.large).disabled(model.busy)
             }
-            if !model.message.isEmpty { Text(model.message).font(.callout) }
+            if model.cleaning || !model.message.isEmpty {
+                HStack(spacing: 8) {
+                    Runner(moving: model.cleaning)
+                    Text(model.cleaning ? L("Cleaning up…", "Temizleniyor…") : model.message).font(.callout)
+                }
+            }
             if let w = model.waiting { note(w, warn: false) }
             Toggle(L("Clean automatically once a day", "Günde bir kendiliğinden temizle"), isOn: $model.autoClean)
                 .help(L("Also stops unused build processes when memory is tight", "Bellek dolunca kullanılmayan derleme süreçlerini de kapatır"))
