@@ -28,7 +28,7 @@ for A in $ARCHS; do
 done
 lipo -create $APPS -output "$APP/Contents/MacOS/HizliMac"
 lipo -create $HELPERS -output "$APP/Contents/Resources/local.hizlimac.fan"
-cp assets/HizliMac.icns src/helper.sh "$APP/Contents/Resources/"
+cp assets/HizliMac.icns assets/runner.png src/helper.sh "$APP/Contents/Resources/"
 cat > "$APP/Contents/Info.plist" <<P
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

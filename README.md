@@ -8,6 +8,8 @@
 
 ## What it does
 
+<img src="assets/runner.png" width="128" align="right" alt="A laptop running with a lightning bolt behind it">
+
 - **Explains the slowdown.** One sentence names the cause: heat, memory or disk. For example, "The processor is hot and slowed down to 60%".
 - **Shows live status in the menu bar.** You see CPU temperature, fan mode and memory use.
 - **Controls the fans.** Pick Automatic or Full.

@@ -6,6 +6,8 @@
 
 ## Ne yapar?
 
+<img src="assets/runner.png" width="128" align="right" alt="Arkasında şimşekle koşan laptop">
+
 - **Neden kasıyor, söyler.** Sebep ısı mı, bellek mi, disk mi, tek cümlede yazar. Örneğin "İşlemci ısındığı için %60 hıza düştü".
 - **Durumu menü çubuğunda gösterir.** İşlemci sıcaklığını, fan modunu ve bellek kullanımını görürsün.
 - **Fanı kontrol eder.** Otomatik ya da Full seçersin.

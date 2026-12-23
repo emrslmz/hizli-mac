@@ -1,12 +1,14 @@
-// Builds the app icon from the square artwork: swift assets/icon.swift
-// Reads assets/icon-art.png, writes assets/icon.png and assets/HizliMac.icns.
+// Builds the icons from the square artwork: swift assets/icon.swift
+// icon-art.png   -> icon.png and HizliMac.icns (the app icon)
+// runner-art.png -> runner.png (shown in the app while cleaning)
 import AppKit
 
 let dir = URL(fileURLWithPath: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "assets")
-let art = NSImage(contentsOf: dir.appendingPathComponent("icon-art.png"))!.cgImage(forProposedRect: nil, context: nil, hints: nil)!
+func load(_ name: String) -> CGImage { NSImage(contentsOf: dir.appendingPathComponent(name))!.cgImage(forProposedRect: nil, context: nil, hints: nil)! }
+let rocket = load("icon-art.png"), runner = load("runner-art.png")
 
 // macOS icon grid: an 824 px rounded square on a 1024 px canvas, with a soft shadow
-func icon(_ px: Int) -> Data {
+func icon(_ art: CGImage, _ px: Int) -> Data {
     let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: px, pixelsHigh: px, bitsPerSample: 8, samplesPerPixel: 4,
                                hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
     let ctx = NSGraphicsContext(bitmapImageRep: rep)!, g = ctx.cgContext, k = CGFloat(px) / 1024
@@ -27,12 +29,13 @@ func icon(_ px: Int) -> Data {
 let set = FileManager.default.temporaryDirectory.appendingPathComponent("HizliMac-\(UUID().uuidString).iconset")
 try! FileManager.default.createDirectory(at: set, withIntermediateDirectories: true)
 for pt in [16, 32, 128, 256, 512] {
-    try! icon(pt).write(to: set.appendingPathComponent("icon_\(pt)x\(pt).png"))
-    try! icon(pt * 2).write(to: set.appendingPathComponent("icon_\(pt)x\(pt)@2x.png"))
+    try! icon(rocket, pt).write(to: set.appendingPathComponent("icon_\(pt)x\(pt).png"))
+    try! icon(rocket, pt * 2).write(to: set.appendingPathComponent("icon_\(pt)x\(pt)@2x.png"))
 }
 let p = try! Process.run(URL(fileURLWithPath: "/usr/bin/iconutil"),
                          arguments: ["-c", "icns", set.path, "-o", dir.appendingPathComponent("HizliMac.icns").path])
 p.waitUntilExit()
-try! icon(512).write(to: dir.appendingPathComponent("icon.png"))
+try! icon(rocket, 512).write(to: dir.appendingPathComponent("icon.png"))
+try! icon(runner, 256).write(to: dir.appendingPathComponent("runner.png"))
 try! FileManager.default.removeItem(at: set)
 exit(p.terminationStatus)
