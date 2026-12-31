@@ -1,20 +1,19 @@
 <p align="center"><img src="assets/icon.png" width="128" alt="HızlıMac simgesi"></p>
 <h1 align="center">HızlıMac</h1>
-<p align="center">Mac'in neden kasıyor, söyleyen ve düzeltmene yardım eden küçük bir menü çubuğu uygulaması.<br><a href="README.md">English</a></p>
+<p align="center">Mac'ini neyin yorduğunu gösteren ve düzeltmene yardım eden küçük bir menü çubuğu uygulaması.<br><a href="README.md">English</a></p>
 
-<p align="center"><img src="assets/screenshot.tr.png" width="600" alt="HızlıMac paneli, örnek verilerle"></p>
+<p align="center"><img src="assets/screenshot.tr.png" width="360" alt="HızlıMac paneli, örnek verilerle"></p>
 
 ## Ne yapar?
 
-<img src="assets/runner.png" width="128" align="right" alt="Arkasında şimşekle koşan laptop">
-
-- **Neden kasıyor, söyler.** Sebep ısı mı, bellek mi, disk mi, tek cümlede yazar. Örneğin "İşlemci ısındığı için %60 hıza düştü".
+- **Gerekeni gösterir.** Isı, fan, bellek, boş disk, indirme ve yükleme hızı.
 - **Durumu menü çubuğunda gösterir.** İşlemci sıcaklığını, fan modunu ve bellek kullanımını görürsün.
-- **Fanı kontrol eder.** Otomatik ya da Full seçersin.
-- **Ekran kartını değiştirir.** İki ekran kartlı Intel MacBook Pro'larda daha serin olan entegre kartta kalabilirsin.
-- **Tek düğmeyle temizler.** Silinmesi güvenli olanları kendisi seçer, tam liste Detaylar'dadır. İstersen günde bir kendiliğinden de temizler.
-- **Biten derlemelerin belleğini açar.** Boşta bekleyen Gradle ve Kotlin süreçlerini kapatır.
-- **Ağır uygulamaları kapatır.** En çok bellek kullanan dört uygulamayı alt süreçleriyle birlikte listeler.
+- **Fanı kontrol eder.** Otomatik ya da Full seçersin. Mac ya da ekranı uykuya geçince Full, Otomatik'e döner.
+- **Tek düğmeyle temizler.** Çalışırken ilerleme çubuğu, sonunda boş disk ve dolu bellek için önce/sonra. Boşta bekleyen Gradle ve Kotlin süreçlerini de kapatır.
+- **Localhost'ları kapatır.** Geliştirme sunucularını portu ve klasörüyle listeler, bağlı bir şey olup olmadığını yazar.
+- **Emülatörleri kapatır.** Açık iOS simülatörleri ve Android emülatörleri.
+- **Ağır uygulamaları kapatır.** En çok bellek kullanan dört uygulama, alt süreçleriyle birlikte.
+- **Ekran kartını değiştirir.** İki ekran kartlı Intel MacBook Pro'larda dişli menüsünden daha serin olan entegre kartta kalabilirsin.
 
 Takip yok, internete bağlanmaz. Arayüz Türkçe ve İngilizce.
 
@@ -64,7 +63,7 @@ Fanı olan Mac'lerde uygulama bir kez şifreni ister ve küçük bir yardımcı 
 
 Yalnızca yeniden oluşturulabilen önbellekleri siler, uygulaması açık olan önbelleği atlar. Dosyalar Çöp Sepeti'ne gitmez, kalıcı olarak silinir.
 
-| Önbellek | Kendiliğinden seçilir |
+| Önbellek | Silinir |
 |---|---|
 | Projesi silinmiş Xcode derlemeleri | Her zaman |
 | Homebrew indirmeleri | Her zaman |
@@ -75,7 +74,7 @@ Yalnızca yeniden oluşturulabilen önbellekleri siler, uygulaması açık olan 
 | Gradle derleme önbelleği | Diskte 30 GB'tan az boş yer varsa |
 | Tüm Xcode derlemeleri | Diskte 30 GB'tan az boş yer varsa |
 
-Son üçü bir sonraki derlemeyi ya da kurulumu yavaşlatır, bu yüzden uygulama silmeden önce sorar. Günlük temizlik bunlara hiç dokunmaz ve sen açana kadar kapalıdır.
+Son üçü bir sonraki derlemeyi ya da kurulumu yavaşlatır, bu yüzden yalnızca disk azaldığında, önce onay isteyen ikinci bir düğmeyle sunulur. Günlük temizlik bunlara hiç dokunmaz ve sen açana kadar kapalıdır.
 
 ## Yardımcı
 

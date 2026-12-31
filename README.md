@@ -1,22 +1,21 @@
 <p align="center"><img src="assets/icon.png" width="128" alt="HızlıMac icon"></p>
 <h1 align="center">HızlıMac</h1>
-<p align="center">A small menu bar app that tells you why your Mac is slow, and helps fix it.<br><a href="README.tr.md">Türkçe</a></p>
+<p align="center">A small menu bar app that shows what is weighing your Mac down, and helps fix it.<br><a href="README.tr.md">Türkçe</a></p>
 
-<p align="center"><img src="assets/screenshot.png" width="600" alt="The HızlıMac panel, with sample data"></p>
+<p align="center"><img src="assets/screenshot.png" width="360" alt="The HızlıMac panel, with sample data"></p>
 
 *Hızlı* is Turkish for *fast*.
 
 ## What it does
 
-<img src="assets/runner.png" width="128" align="right" alt="A laptop running with a lightning bolt behind it">
-
-- **Explains the slowdown.** One sentence names the cause: heat, memory or disk. For example, "The processor is hot and slowed down to 60%".
+- **Shows the essentials.** Heat, fan, memory, free disk, and download and upload speed.
 - **Shows live status in the menu bar.** You see CPU temperature, fan mode and memory use.
-- **Controls the fans.** Pick Automatic or Full.
-- **Switches graphics.** On Intel MacBook Pros with two GPUs, you can stay on the cooler integrated one.
-- **Cleans up with one button.** It picks what is safe to delete, and Details shows the full list. It can also run once a day.
-- **Frees memory from finished builds.** It stops Gradle and Kotlin processes that are sitting idle.
-- **Quits heavy apps.** It lists the four apps using the most memory, including their child processes.
+- **Controls the fans.** Pick Automatic or Full. Full switches back to Automatic when the Mac or its screen goes to sleep.
+- **Cleans up with one button.** A progress bar while it works, then free disk and used memory before and after. It also stops idle Gradle and Kotlin processes.
+- **Closes local servers.** It lists development servers with their port and folder, and says whether anything is connected.
+- **Closes emulators.** Booted iOS simulators and running Android emulators.
+- **Quits heavy apps.** The four apps using the most memory, including their child processes.
+- **Switches graphics.** On Intel MacBook Pros with two GPUs, the gear menu can keep you on the cooler integrated one.
 
 It has no tracking and makes no network connections. The interface is in English and Turkish.
 
@@ -66,7 +65,7 @@ The output includes the names of your open apps, so remove any you don't want to
 
 It only deletes caches that can be recreated, and it skips a cache while its app is open. Files are deleted permanently, not moved to the Trash.
 
-| Cache | Selected automatically |
+| Cache | Deleted |
 |---|---|
 | Xcode builds of deleted projects | Always |
 | Homebrew downloads | Always |
@@ -77,7 +76,7 @@ It only deletes caches that can be recreated, and it skips a cache while its app
 | Gradle build cache | Less than 30 GB of free disk space |
 | All Xcode builds | Less than 30 GB of free disk space |
 
-The last three make your next build or install slower, so the app asks before deleting them. The daily cleanup never touches them, and it is off until you turn it on.
+The last three make your next build or install slower, so they are only offered when the disk is low, behind a second button that asks first. The daily cleanup never touches them, and it is off until you turn it on.
 
 ## The helper
 
