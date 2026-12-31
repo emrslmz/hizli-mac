@@ -6,8 +6,6 @@
 
 ## Ne yapar?
 
-<img src="assets/runner.png" width="128" align="right" alt="Arkasında şimşekle koşan laptop">
-
 - **Gerekeni gösterir.** Isı, fan, bellek, boş disk, indirme ve yükleme hızı.
 - **Durumu menü çubuğunda gösterir.** İşlemci sıcaklığını, fan modunu ve bellek kullanımını görürsün.
 - **Fanı kontrol eder.** Otomatik ya da Full seçersin. Mac ya da ekranı uykuya geçince Full, Otomatik'e döner.

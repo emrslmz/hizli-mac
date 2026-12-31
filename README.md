@@ -8,8 +8,6 @@
 
 ## What it does
 
-<img src="assets/runner.png" width="128" align="right" alt="A laptop running with a lightning bolt behind it">
-
 - **Shows the essentials.** Heat, fan, memory, free disk, and download and upload speed.
 - **Shows live status in the menu bar.** You see CPU temperature, fan mode and memory use.
 - **Controls the fans.** Pick Automatic or Full. Full switches back to Automatic when the Mac or its screen goes to sleep.
