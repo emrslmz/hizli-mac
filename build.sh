@@ -5,7 +5,7 @@
 #   ./build.sh --no-install  leave the app in build/
 set -eu
 cd "$(dirname "$0")"
-VERSION=1.6.1
+VERSION=1.7.0
 ARCHS=$(uname -m)
 DEST="$HOME/Applications"
 for a in "$@"; do
